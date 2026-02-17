@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometry Dash Mäng</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            background: #1a1a2e;
+            border: 3px solid #00d4ff;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ui {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: #00d4ff;
+            font-size: 18px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .level-info {
+            margin-bottom: 10px;
+        }
+
+        .score {
+            margin-bottom: 10px;
+        }
+
+        .game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            color: #00d4ff;
+            z-index: 200;
+            display: none;
+            min-width: 300px;
+            border: 2px solid #00d4ff;
+        }
+
+        .game-over h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .game-over p {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .game-over button {
+            background: #00d4ff;
+            color: #000;
+            border: none;
+            padding: 10px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: 0.3s;
+        }
+
+        .game-over button:hover {
+            background: #00f0ff;
+            transform: scale(1.05);
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            color: #00d4ff;
+            font-size: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <canvas id="gameCanvas"></canvas>
+        <div class="ui">
+            <div class="level-info">Level: <span id="level">1</span>/5</div>
+            <div class="score">Skoor: <span id="score">0</span></div>
+            <div id="modeDisplay" style="color: #ff00ff; font-weight: bold; font-size: 18px; margin-top: 10px;">🔷 CUBE MODE</div>
+        </div>
+        <div class="controls">
+            Kasuta: ↑ või hiire klikk = suuna muutus
+        </div>
+        <div class="game-over" id="gameOverScreen">
+            <h2 id="gameOverTitle">Game Over!</h2>
+            <p id="gameOverMessage">Jäit kinni!</p>
+            <button onclick="game.restartLevel()">Proovi Uuesti</button>
+            <button onclick="game.nextLevel()">Järgmine Level</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
